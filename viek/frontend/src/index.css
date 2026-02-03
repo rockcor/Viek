@@ -2,14 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Modern Design System CSS Variables */
-:root {
+/* Modern Design System CSS Variables - Dark Mode (Default) */
+:root, .dark {
   /* Dark sophisticated palette */
   --bg-primary: #0a0a0f;
   --bg-secondary: #12121a;
   --bg-tertiary: #1a1a24;
   --bg-card: rgba(26, 26, 36, 0.8);
   --bg-glass: rgba(255, 255, 255, 0.03);
+  --bg-input: #1f2937;
   
   /* Accent colors - vibrant but refined */
   --accent-primary: #6366f1;
@@ -44,6 +45,61 @@
   --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
   --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.3);
   --shadow-glow-sm: 0 0 20px rgba(99, 102, 241, 0.2);
+  
+  /* Select/Dropdown colors */
+  --select-bg: #1f2937;
+  --select-text: #f8fafc;
+  --select-border: rgba(255, 255, 255, 0.1);
+}
+
+/* Light Mode */
+.light {
+  /* Light palette */
+  --bg-primary: #f9fafb;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f3f4f6;
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --bg-glass: rgba(255, 255, 255, 0.8);
+  --bg-input: #ffffff;
+  
+  /* Accent colors stay the same but slightly adjusted for light mode */
+  --accent-primary: #4f46e5;
+  --accent-secondary: #7c3aed;
+  --accent-tertiary: #9333ea;
+  --accent-cyan: #0891b2;
+  --accent-emerald: #059669;
+  --accent-amber: #d97706;
+  --accent-rose: #e11d48;
+  
+  /* Text colors */
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  
+  /* Borders */
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --border-light: rgba(0, 0, 0, 0.1);
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #9333ea 100%);
+  --gradient-glow: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
+  --gradient-mesh: radial-gradient(at 40% 20%, rgba(79, 70, 229, 0.08) 0px, transparent 50%),
+                   radial-gradient(at 80% 0%, rgba(124, 58, 237, 0.06) 0px, transparent 50%),
+                   radial-gradient(at 0% 50%, rgba(8, 145, 178, 0.06) 0px, transparent 50%),
+                   radial-gradient(at 80% 50%, rgba(147, 51, 234, 0.06) 0px, transparent 50%),
+                   radial-gradient(at 0% 100%, rgba(5, 150, 105, 0.06) 0px, transparent 50%);
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+  --shadow-glow: 0 0 40px rgba(79, 70, 229, 0.2);
+  --shadow-glow-sm: 0 0 20px rgba(79, 70, 229, 0.15);
+  
+  /* Select/Dropdown colors */
+  --select-bg: #ffffff;
+  --select-text: #111827;
+  --select-border: rgba(0, 0, 0, 0.1);
 }
 
 /* Base Styles */
@@ -63,31 +119,125 @@ body {
   background: var(--bg-primary);
   color: var(--text-primary);
   min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
+/* Select/Dropdown styling for both themes */
+select {
+  background-color: var(--select-bg) !important;
+  color: var(--select-text) !important;
+  border-color: var(--select-border) !important;
+}
+
+select option {
+  background-color: var(--select-bg);
+  color: var(--select-text);
+  padding: 8px 12px;
+}
+
+/* Light mode specific overrides */
+.light select {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+}
+
+.light select option {
+  background-color: #ffffff;
+  color: #111827;
+}
+
+.light input,
+.light textarea {
+  background-color: #ffffff;
+  color: #111827;
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.light input::placeholder,
+.light textarea::placeholder {
+  color: #9ca3af;
+}
+
+/* Theme-aware utility classes */
+.theme-bg {
+  background-color: var(--bg-primary);
+}
+
+.theme-bg-secondary {
+  background-color: var(--bg-secondary);
+}
+
+.theme-bg-card {
+  background-color: var(--bg-card);
+}
+
+.theme-text {
+  color: var(--text-primary);
+}
+
+.theme-text-secondary {
+  color: var(--text-secondary);
+}
+
+.theme-text-muted {
+  color: var(--text-muted);
+}
+
+.theme-border {
+  border-color: var(--border-light);
+}
+
+/* Custom scrollbar - Dark mode */
+.dark ::-webkit-scrollbar,
+:root ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
-::-webkit-scrollbar-track {
+.dark ::-webkit-scrollbar-track,
+:root ::-webkit-scrollbar-track {
   background: var(--bg-secondary);
 }
 
-::-webkit-scrollbar-thumb {
+.dark ::-webkit-scrollbar-thumb,
+:root ::-webkit-scrollbar-thumb {
   background: var(--text-muted);
   border-radius: 3px;
 }
 
-::-webkit-scrollbar-thumb:hover {
+.dark ::-webkit-scrollbar-thumb:hover,
+:root ::-webkit-scrollbar-thumb:hover {
   background: var(--text-secondary);
+}
+
+/* Custom scrollbar - Light mode */
+.light ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.light ::-webkit-scrollbar-track {
+  background: #f3f4f6;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+.light ::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
 }
 
 /* Selection */
 ::selection {
   background: rgba(99, 102, 241, 0.3);
   color: var(--text-primary);
+}
+
+.light ::selection {
+  background: rgba(79, 70, 229, 0.2);
+  color: #111827;
 }
 
 /* Focus states */

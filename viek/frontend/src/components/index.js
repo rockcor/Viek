@@ -16,3 +16,5 @@ export { default as SearchBar } from './SearchBar';
 export { default as TrendingTopics } from './TrendingTopics';
 export { default as RatingSystem } from './RatingSystem';
 export { default as TopicRatingSection } from './TopicRatingSection';
+export { default as ErrorBoundary } from './ErrorBoundary';
+export { default as ThemeToggle, FloatingThemeToggle } from './ThemeToggle';

@@ -8,7 +8,7 @@
  * - Developer feedback triggers update workflow
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Star, 
@@ -20,8 +20,11 @@ import {
   ChevronDown,
   ChevronUp,
   Sparkles,
-  AlertCircle
+  AlertCircle,
+  CheckCircle2,
+  Loader2
 } from 'lucide-react';
+import confetti from 'canvas-confetti';
 
 const API_BASE = 'http://localhost:8000';
 
@@ -194,8 +197,22 @@ export default function RatingSystem({
     
     setIsSubmitting(false);
     setSubmitted(true);
-    setUserRating(0);
-    setComment('');
+    
+    // Celebration confetti
+    confetti({
+      particleCount: 80,
+      spread: 70,
+      origin: { y: 0.6 },
+      colors: ['#a855f7', '#ec4899', '#22d3ee', '#10b981']
+    });
+    
+    // Auto-reset after 3 seconds
+    setTimeout(() => {
+      setSubmitted(false);
+      setUserRating(0);
+      setComment('');
+      setFeedbackType('user');
+    }, 3000);
   };
   
   const handleHelpful = async (reviewId) => {
@@ -249,23 +266,57 @@ export default function RatingSystem({
         
         {submitted ? (
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
+            transition={{ type: 'spring', stiffness: 200, damping: 15 }}
             className="text-center py-8"
           >
-            <Sparkles size={48} className="mx-auto text-yellow-400 mb-4" />
-            <h4 className="text-xl font-semibold mb-2">Thank You!</h4>
-            <p className="text-gray-400 mb-4">
-              {feedbackType === 'developer' 
-                ? 'Your feedback has been saved for the next update cycle.'
-                : 'Your review helps others learn better.'}
-            </p>
-            <button
-              onClick={() => setSubmitted(false)}
-              className="mt-4 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors text-sm"
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ delay: 0.1, type: 'spring', stiffness: 300 }}
             >
-              Write Another Review
-            </button>
+              <CheckCircle2 size={64} className="mx-auto text-green-400 mb-4" />
+            </motion.div>
+            
+            <motion.h4 
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="text-2xl font-bold mb-2"
+            >
+              {feedbackType === 'developer' ? 'Feedback Recorded!' : 'Thank You!'}
+            </motion.h4>
+            
+            <motion.p 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3 }}
+              className="text-gray-400 mb-4"
+            >
+              {feedbackType === 'developer' 
+                ? 'Your feedback has been saved and will be reviewed in the next update cycle.'
+                : 'Your review helps the community learn better.'}
+            </motion.p>
+            
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4 }}
+              className="flex items-center justify-center gap-2 text-sm text-purple-400"
+            >
+              <Sparkles size={16} />
+              <span>+50 XP earned for contributing!</span>
+            </motion.div>
+            
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.5 }}
+              className="text-xs text-gray-500 mt-6"
+            >
+              Returning to review form in a moment...
+            </motion.p>
           </motion.div>
         ) : (
           <div className="space-y-4">
@@ -332,9 +383,11 @@ export default function RatingSystem({
               </div>
             )}
             
-            <button
+            <motion.button
               onClick={handleSubmitReview}
               disabled={userRating === 0 || isSubmitting}
+              whileHover={{ scale: userRating > 0 && !isSubmitting ? 1.02 : 1 }}
+              whileTap={{ scale: userRating > 0 && !isSubmitting ? 0.98 : 1 }}
               className={`flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl transition-all font-medium disabled:opacity-50 disabled:cursor-not-allowed ${
                 feedbackType === 'developer'
                   ? 'bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600'
@@ -342,14 +395,17 @@ export default function RatingSystem({
               }`}
             >
               {isSubmitting ? (
-                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <>
+                  <Loader2 size={18} className="animate-spin" />
+                  <span>Submitting...</span>
+                </>
               ) : (
                 <>
                   <Send size={18} />
                   Submit {feedbackType === 'developer' ? 'Developer Feedback' : 'Review'}
                 </>
               )}
-            </button>
+            </motion.button>
           </div>
         )}
       </div>

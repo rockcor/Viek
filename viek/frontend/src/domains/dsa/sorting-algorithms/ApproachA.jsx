@@ -215,6 +215,66 @@ function generateArray(size = 12) {
   return Array.from({ length: size }, () => Math.floor(Math.random() * 80) + 20);
 }
 
+// Python syntax highlighter
+function highlightPython(code, isActive) {
+  if (!code) return null;
+  
+  const keywords = ['def', 'return', 'if', 'elif', 'else', 'while', 'for', 'in', 'and', 'or', 'not', 'True', 'False', 'None', 'class', 'import', 'from', 'as', 'try', 'except', 'finally', 'with', 'lambda', 'pass', 'break', 'continue', 'yield', 'global', 'nonlocal', 'assert', 'raise', 'is'];
+  const builtins = ['len', 'range', 'print', 'int', 'str', 'float', 'list', 'dict', 'set', 'tuple', 'sum', 'min', 'max', 'abs', 'sorted', 'reversed', 'enumerate', 'zip', 'map', 'filter', 'any', 'all', 'isinstance', 'type'];
+  
+  const parts = [];
+  let current = '';
+  let inString = false;
+  let stringChar = '';
+  
+  for (let i = 0; i < code.length; i++) {
+    const char = code[i];
+    
+    if (char === '#' && !inString) {
+      if (current) parts.push({ type: 'code', text: current });
+      parts.push({ type: 'comment', text: code.slice(i) });
+      break;
+    }
+    
+    if ((char === '"' || char === "'") && !inString) {
+      if (current) parts.push({ type: 'code', text: current });
+      current = char;
+      inString = true;
+      stringChar = char;
+    } else if (inString && char === stringChar) {
+      current += char;
+      parts.push({ type: 'string', text: current });
+      current = '';
+      inString = false;
+    } else {
+      current += char;
+    }
+  }
+  
+  if (current) parts.push({ type: inString ? 'string' : 'code', text: current });
+  
+  return parts.map((part, partIndex) => {
+    if (part.type === 'string') return <span key={partIndex} className="text-green-400">{part.text}</span>;
+    if (part.type === 'comment') return <span key={partIndex} className="text-gray-500 italic">{part.text}</span>;
+    
+    const tokens = [];
+    const regex = /(\s+|[^\s\w]|\w+)/g;
+    let match;
+    while ((match = regex.exec(part.text)) !== null) tokens.push(match[0]);
+    
+    return tokens.map((token, tokenIndex) => {
+      const trimmed = token.trim();
+      if (/^\d+$/.test(trimmed)) return <span key={`${partIndex}-${tokenIndex}`} className="text-amber-400">{token}</span>;
+      if (keywords.includes(trimmed)) return <span key={`${partIndex}-${tokenIndex}`} className="text-purple-400 font-semibold">{token}</span>;
+      if (builtins.includes(trimmed)) return <span key={`${partIndex}-${tokenIndex}`} className="text-cyan-400">{token}</span>;
+      if (/^\w+$/.test(trimmed) && tokens[tokenIndex + 1] === '(') return <span key={`${partIndex}-${tokenIndex}`} className="text-blue-400">{token}</span>;
+      if (/^[+\-*/%=<>!&|^~:,\[\](){}\.]+$/.test(token)) return <span key={`${partIndex}-${tokenIndex}`} className={isActive ? "text-yellow-300" : "text-gray-500"}>{token}</span>;
+      if (/^\w+$/.test(trimmed)) return <span key={`${partIndex}-${tokenIndex}`} className={isActive ? "text-yellow-200" : "text-gray-300"}>{token}</span>;
+      return <span key={`${partIndex}-${tokenIndex}`}>{token}</span>;
+    });
+  });
+}
+
 // Code panel component
 function CodePanel({ algorithm, currentLine, isPlaying }) {
   const algo = ALGORITHMS[algorithm];
@@ -225,27 +285,30 @@ function CodePanel({ algorithm, currentLine, isPlaying }) {
         <Code2 size={16} className="text-gray-400" />
         <span className="text-sm font-medium">{algo.name} - Python</span>
       </div>
-      <div className="p-4 font-mono text-sm overflow-x-auto">
-        {algo.codeLines.map((line, idx) => (
-          <div
-            key={idx}
-            className={`flex items-start gap-3 px-2 py-1 rounded transition-all duration-200 ${
-              currentLine === idx 
-                ? 'bg-yellow-500/20 border-l-2 border-yellow-500' 
-                : 'border-l-2 border-transparent'
-            }`}
-          >
-            <span className="text-gray-600 w-6 text-right select-none">{idx + 1}</span>
-            <pre className={`flex-1 ${currentLine === idx ? 'text-yellow-300' : 'text-gray-300'}`}>
-              {line.text}
-            </pre>
-            {currentLine === idx && line.desc && (
-              <span className="text-xs text-yellow-400 bg-yellow-500/10 px-2 py-0.5 rounded">
-                {line.desc}
-              </span>
-            )}
-          </div>
-        ))}
+      <div className="p-4 font-mono text-sm overflow-x-auto max-h-[400px] overflow-y-auto">
+        {algo.codeLines.map((line, idx) => {
+          const isActive = currentLine === idx;
+          return (
+            <div
+              key={idx}
+              className={`flex items-start gap-3 px-2 py-1 rounded transition-all duration-200 ${
+                isActive 
+                  ? 'bg-yellow-500/20 border-l-2 border-yellow-500' 
+                  : 'border-l-2 border-transparent'
+              }`}
+            >
+              <span className="text-gray-600 w-6 text-right select-none">{idx + 1}</span>
+              <pre className={`flex-1 whitespace-pre ${isActive ? 'text-yellow-300' : 'text-gray-300'}`}>
+                {highlightPython(line.text, isActive)}
+              </pre>
+              {isActive && line.desc && (
+                <span className="text-xs text-yellow-400 bg-yellow-500/10 px-2 py-0.5 rounded whitespace-nowrap">
+                  {line.desc}
+                </span>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -383,13 +446,16 @@ function PracticalKnowledgePanel({ algorithm, showTimsort, setShowTimsort }) {
   );
 }
 
-// Visualization component
+// Visualization component with zoom support for Quick Sort
 function SortingVisualizer({ array, state, algorithmKey, maxHeight = 180 }) {
   const maxValue = Math.max(...array);
   const algo = ALGORITHMS[algorithmKey];
+  const focusRange = state?.focusRange;
+  const isZoomed = focusRange && algorithmKey === 'quick';
   
   const getBarColor = (index) => {
     if (state?.sorted?.includes(index)) return 'bg-green-500';
+    if (state?.pivotPlaced === index) return 'bg-green-500';
     if (state?.swapping?.includes(index)) return 'bg-red-500';
     if (state?.comparing?.includes(index)) return 'bg-yellow-500';
     if (state?.pivot === index) return 'bg-purple-500';
@@ -397,31 +463,85 @@ function SortingVisualizer({ array, state, algorithmKey, maxHeight = 180 }) {
     return 'bg-gradient-to-t ' + algo.color;
   };
   
+  const isInFocus = (index) => {
+    if (!focusRange) return true;
+    return index >= focusRange[0] && index <= focusRange[1];
+  };
+  
   return (
     <div className="p-4 rounded-xl bg-white/5 border border-white/10">
       <div className="flex items-center justify-between mb-3">
         <h4 className="font-medium text-sm">{algo.name}</h4>
         <div className="flex items-center gap-2 text-xs">
+          {isZoomed && (
+            <span className="px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 mr-2">
+              🔍 Focus: [{focusRange[0]}...{focusRange[1]}]
+            </span>
+          )}
           <span className="text-gray-500">Time:</span>
           <span className="text-purple-400 font-mono">{algo.timeComplexity.average}</span>
         </div>
       </div>
       
-      <div className="flex items-end justify-center gap-1 h-[180px]">
-        {array.map((value, index) => (
+      <div className="flex items-end justify-center gap-1 h-[180px] relative">
+        {array.map((value, index) => {
+          const inFocus = isInFocus(index);
+          const barWidth = isZoomed ? (inFocus ? 'w-8' : 'w-3') : 'w-6';
+          const opacity = isZoomed && !inFocus ? 'opacity-30' : 'opacity-100';
+          const scale = isZoomed && inFocus ? 1.1 : 1;
+          
+          return (
+            <motion.div
+              key={index}
+              className={`${barWidth} rounded-t ${getBarColor(index)} transition-all duration-300 ${opacity}`}
+              initial={{ height: 0 }}
+              animate={{ 
+                height: `${(value / maxValue) * maxHeight}px`,
+                scale: scale
+              }}
+              transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+            >
+              <motion.span 
+                className={`block text-center text-white/70 -mt-5 transition-all ${isZoomed && inFocus ? 'text-sm font-medium' : 'text-xs'}`}
+                animate={{ opacity: isZoomed && !inFocus ? 0.3 : 1 }}
+              >
+                {value}
+              </motion.span>
+            </motion.div>
+          );
+        })}
+        
+        {/* Focus range indicator */}
+        {isZoomed && (
           <motion.div
-            key={index}
-            className={`w-6 rounded-t ${getBarColor(index)} transition-colors duration-150`}
-            initial={{ height: 0 }}
-            animate={{ height: `${(value / maxValue) * maxHeight}px` }}
-            transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="absolute bottom-0 left-0 right-0 flex justify-center gap-1 pointer-events-none"
           >
-            <span className="block text-center text-xs text-white/70 -mt-5">
-              {value}
-            </span>
+            {array.map((_, index) => (
+              <div 
+                key={index}
+                className={`h-1 ${isZoomed ? (isInFocus(index) ? 'w-8' : 'w-3') : 'w-6'} rounded-full transition-all duration-300 ${
+                  isInFocus(index) ? 'bg-blue-500/50' : 'bg-transparent'
+                }`}
+              />
+            ))}
           </motion.div>
-        ))}
+        )}
       </div>
+      
+      {/* Status message */}
+      {state?.message && (
+        <motion.div
+          initial={{ opacity: 0, y: 5 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mt-3 text-center"
+        >
+          <span className="px-3 py-1 rounded-full text-xs bg-blue-500/20 text-blue-300">
+            {state.message}
+          </span>
+        </motion.div>
+      )}
       
       {state?.done && (
         <div className="mt-3 text-center">
@@ -492,44 +612,62 @@ function* quickSortWithLines(arr) {
   const array = [...arr];
   const n = array.length;
   const stack = [[0, n - 1]];
+  const sortedIndices = new Set();
   
   while (stack.length > 0) {
     const [low, high] = stack.pop();
     
     if (low < high) {
-      yield { array: [...array], line: 1 }; // if low < high
+      // ZOOM IN: Focus on current partition range
+      yield { array: [...array], line: 1, focusRange: [low, high], zoomIn: true, 
+              message: `Focusing on partition [${low}...${high}]` };
       
       const pivot = array[high];
-      yield { array: [...array], pivot: high, line: 2 }; // pivot = arr[high]
+      yield { array: [...array], pivot: high, line: 2, focusRange: [low, high],
+              message: `Pivot = ${pivot} (index ${high})` };
       
       let i = low - 1;
-      yield { array: [...array], pivot: high, line: 3 }; // i = low - 1
+      yield { array: [...array], pivot: high, line: 3, focusRange: [low, high] };
       
       for (let j = low; j < high; j++) {
-        yield { array: [...array], comparing: [j, high], pivot: high, line: 4 }; // for j
+        yield { array: [...array], comparing: [j, high], pivot: high, line: 4, focusRange: [low, high] };
         
         if (array[j] < pivot) {
-          yield { array: [...array], comparing: [j, high], pivot: high, line: 5 }; // if arr[j] < pivot
+          yield { array: [...array], comparing: [j, high], pivot: high, line: 5, focusRange: [low, high] };
           
           i++;
-          yield { array: [...array], pivot: high, line: 6 }; // i += 1
+          yield { array: [...array], pivot: high, line: 6, focusRange: [low, high] };
           
           [array[i], array[j]] = [array[j], array[i]];
-          yield { array: [...array], swapping: [i, j], pivot: high, line: 7 }; // swap
+          yield { array: [...array], swapping: [i, j], pivot: high, line: 7, focusRange: [low, high] };
         }
       }
       
       [array[i + 1], array[high]] = [array[high], array[i + 1]];
-      yield { array: [...array], swapping: [i + 1, high], line: 8 }; // place pivot
+      yield { array: [...array], swapping: [i + 1, high], line: 8, focusRange: [low, high] };
       
       const pi = i + 1;
-      yield { array: [...array], line: 9 }; // pi = i + 1
+      sortedIndices.add(pi); // Pivot is now in final position
+      yield { array: [...array], line: 9, focusRange: [low, high], pivotPlaced: pi,
+              message: `Pivot ${array[pi]} is now in final position ${pi}` };
       
-      stack.push([low, pi - 1]);
-      yield { array: [...array], line: 10 }; // recurse left
+      // ZOOM OUT: Show full array before recursing
+      yield { array: [...array], line: 10, zoomOut: true, sorted: [...sortedIndices],
+              message: `Partition complete. Recursing into sub-arrays...` };
       
-      stack.push([pi + 1, high]);
-      yield { array: [...array], line: 11 }; // recurse right
+      if (low < pi - 1) {
+        stack.push([low, pi - 1]);
+      } else if (low === pi - 1) {
+        sortedIndices.add(low);
+      }
+      
+      if (pi + 1 < high) {
+        stack.push([pi + 1, high]);
+      } else if (pi + 1 === high) {
+        sortedIndices.add(high);
+      }
+    } else if (low === high) {
+      sortedIndices.add(low);
     }
   }
   

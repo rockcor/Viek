@@ -310,10 +310,10 @@ const ApproachC = ({ onProgress }) => {
             <select
               value={level}
               onChange={(e) => setLevel(parseInt(e.target.value))}
-              className="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:outline-none focus:border-indigo-500/50"
+              className="px-4 py-2 rounded-lg bg-gray-800 border border-white/10 text-white focus:outline-none focus:border-indigo-500/50 [&>option]:bg-gray-800 [&>option]:text-white"
             >
               {Array.from({ length: highScores.highestLevel }, (_, i) => (
-                <option key={i + 1} value={i + 1} className="bg-[#1a1a24]">Level {i + 1}</option>
+                <option key={i + 1} value={i + 1} className="bg-gray-800 text-white">Level {i + 1}</option>
               ))}
             </select>
           </div>

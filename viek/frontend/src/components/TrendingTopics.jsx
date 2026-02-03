@@ -49,6 +49,34 @@ import { TrendingUp, Users, Clock, Star, ArrowUpRight, Flame } from 'lucide-reac
 const TRENDING_TOPICS = [
   {
     id: 1,
+    title: 'Arrays & Techniques',
+    domain: 'Data Structures',
+    path: '/dsa/arrays',
+    learners: 4152,
+    trend: '+35%',
+    rating: 4.9,
+    icon: '📦',
+    color: '#f97316',
+    description: 'Master binary search, two pointers, sliding window & more',
+    tags: ['DSA', 'Essential', 'Interview'],
+    isHot: true
+  },
+  {
+    id: 2,
+    title: 'Linked Lists',
+    domain: 'Data Structures',
+    path: '/dsa/linked-lists',
+    learners: 3421,
+    trend: '+29%',
+    rating: 4.8,
+    icon: '🔗',
+    color: '#06b6d4',
+    description: 'Build, traverse, and manipulate linked data structures',
+    tags: ['DSA', 'Pointers', 'Interview'],
+    isHot: true
+  },
+  {
+    id: 3,
     title: 'Binary Search Trees',
     domain: 'Data Structures',
     path: '/dsa/binary-search-tree',
@@ -62,7 +90,7 @@ const TRENDING_TOPICS = [
     isHot: true
   },
   {
-    id: 2,
+    id: 4,
     title: 'Sorting Algorithms',
     domain: 'Algorithms',
     path: '/dsa/sorting-algorithms',
@@ -73,33 +101,6 @@ const TRENDING_TOPICS = [
     color: '#22c55e',
     description: 'Compare Bubble, Quick, Merge & Insertion sort side-by-side',
     tags: ['DSA', 'Interview', 'Essential'],
-    isHot: true
-  },
-  {
-    id: 3,
-    title: 'Dynamic Programming',
-    domain: 'Algorithms',
-    path: '/dsa/dynamic-programming',
-    learners: 1892,
-    trend: '+15%',
-    rating: 4.7,
-    icon: '🧩',
-    color: '#f59e0b',
-    description: 'Break down complex problems into subproblems',
-    tags: ['DSA', 'Interview', 'Hard'],
-  },
-  {
-    id: 4,
-    title: 'Graph Algorithms',
-    domain: 'Data Structures',
-    path: '/dsa/graphs',
-    learners: 1456,
-    trend: '+12%',
-    rating: 4.8,
-    icon: '🕸️',
-    color: '#06b6d4',
-    description: 'Navigate networks with BFS, DFS, and Dijkstra',
-    tags: ['DSA', 'Networks'],
   },
   {
     id: 5,
@@ -113,7 +114,6 @@ const TRENDING_TOPICS = [
     color: '#ec4899',
     description: 'Introduction to neural networks and deep learning',
     tags: ['AI', 'Python', 'Hot'],
-    isHot: true
   },
   {
     id: 6,
