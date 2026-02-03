@@ -15,3 +15,4 @@ export { default as KnowledgeTreeOverview } from './KnowledgeTreeOverview';
 export { default as SearchBar } from './SearchBar';
 export { default as TrendingTopics } from './TrendingTopics';
 export { default as RatingSystem } from './RatingSystem';
+export { default as TopicRatingSection } from './TopicRatingSection';

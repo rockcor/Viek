@@ -32,6 +32,7 @@ import {
 import ApproachA from './ApproachA';
 import ApproachB from './ApproachB';
 import ApproachC from './ApproachC';
+import { TopicRatingSection } from '../../../components';
 
 const approaches = [
   {
@@ -205,6 +206,12 @@ export default function SortingAlgorithms() {
             })}
           </div>
         </motion.div>
+
+        {/* Rating Section */}
+        <TopicRatingSection 
+          topicId="sorting-algorithms" 
+          topicName="Sorting Algorithms" 
+        />
       </main>
     </div>
   );

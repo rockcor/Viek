@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, Trophy, BookOpen, Users, Star, ChevronRight, MessageSquare } from 'lucide-react';
+import { ArrowLeft, Trophy, BookOpen, Users, Star, ChevronRight } from 'lucide-react';
 
 // Import approaches
 import ApproachA from './ApproachA';
@@ -9,8 +9,7 @@ import ApproachB from './ApproachB';
 import ApproachC from './ApproachC';
 
 // Import shared components
-import { ProgressBar, KeyboardShortcuts } from '../../../components';
-import RatingSystem from '../../../components/RatingSystem';
+import { ProgressBar, KeyboardShortcuts, TopicRatingSection } from '../../../components';
 
 /**
  * Binary Search Tree - Main Topic Page
@@ -288,25 +287,10 @@ const BinarySearchTree = () => {
         </div>
 
         {/* Rating Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          className="mt-12"
-        >
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-              <MessageSquare className="w-6 h-6 text-purple-400" />
-              Rate This Module
-            </h2>
-            <RatingSystem 
-              topicId="binary-search-tree"
-              topicName="Binary Search Trees"
-              initialRating={4.9}
-              totalReviews={234}
-            />
-          </div>
-        </motion.div>
+        <TopicRatingSection 
+          topicId="binary-search-tree" 
+          topicName="Binary Search Trees" 
+        />
       </div>
     </div>
   );
