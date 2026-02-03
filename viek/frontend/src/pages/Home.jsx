@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { 
   Sparkles, ArrowRight, Github, BookOpen, 
   Zap, Users, Trophy, Brain, ChevronRight,
-  PlayCircle, Layers
+  PlayCircle, Layers, User, Shield
 } from 'lucide-react';
 
 import SearchBar from '../components/SearchBar';
@@ -102,6 +102,12 @@ const Home = () => {
             >
               <Github className="w-5 h-5 text-gray-400" />
             </a>
+            <Link to="/profile" className="p-2 rounded-lg hover:bg-white/5 transition-colors flex items-center gap-2">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-sm font-bold">
+                K
+              </div>
+              <span className="text-gray-400 text-sm hidden lg:block">Lv.12</span>
+            </Link>
             <Link to="/dsa/binary-search-tree" className="btn-primary text-sm py-2">
               Start Learning
             </Link>

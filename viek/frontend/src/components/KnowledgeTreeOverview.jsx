@@ -61,8 +61,9 @@ const KNOWLEDGE_DOMAINS = {
       topics: ['Data Structures', 'Algorithms', 'Systems', 'Networks', 'AI/ML', 'Databases'],
       children: [
         { id: 'dsa', name: 'DSA', icon: '🌳', color: '#10b981', path: '/dsa/binary-search-tree', topics: 15, hot: true },
+        { id: 'sorting', name: 'Sorting', icon: '📊', color: '#22c55e', path: '/dsa/sorting-algorithms', topics: 8, hot: true },
         { id: 'systems', name: 'Systems', icon: '⚙️', color: '#f59e0b', path: '/systems', topics: 8 },
-        { id: 'ai', name: 'AI & ML', icon: '🤖', color: '#8b5cf6', path: '/ai', topics: 12 },
+        { id: 'ai', name: 'AI & ML', icon: '🤖', color: '#8b5cf6', path: '/ml', topics: 12 },
         { id: 'web', name: 'Web Dev', icon: '🌐', color: '#06b6d4', path: '/web', topics: 20 },
       ]
     },

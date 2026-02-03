@@ -8,7 +8,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from pathlib import Path
 import markdown
 
-from api.routes import preview, arena, knowledge
+from api.routes import preview, arena, knowledge, ratings, users
 
 app = FastAPI(
     title="VieK API",
@@ -29,6 +29,8 @@ app.add_middleware(
 app.include_router(preview.router, prefix="/preview", tags=["preview"])
 app.include_router(arena.router, prefix="/arena", tags=["arena"])
 app.include_router(knowledge.router, prefix="/knowledge", tags=["knowledge"])
+app.include_router(ratings.router, prefix="/ratings", tags=["ratings"])
+app.include_router(users.router, prefix="/users", tags=["users"])
 
 
 @app.get("/health")

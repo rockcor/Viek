@@ -14,3 +14,4 @@ export { default as KnowledgeGraph } from './KnowledgeGraph';
 export { default as KnowledgeTreeOverview } from './KnowledgeTreeOverview';
 export { default as SearchBar } from './SearchBar';
 export { default as TrendingTopics } from './TrendingTopics';
+export { default as RatingSystem } from './RatingSystem';

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, Trophy, BookOpen, Users, Star, ChevronRight } from 'lucide-react';
+import { ArrowLeft, Trophy, BookOpen, Users, Star, ChevronRight, MessageSquare } from 'lucide-react';
 
 // Import approaches
 import ApproachA from './ApproachA';
@@ -10,6 +10,7 @@ import ApproachC from './ApproachC';
 
 // Import shared components
 import { ProgressBar, KeyboardShortcuts } from '../../../components';
+import RatingSystem from '../../../components/RatingSystem';
 
 /**
  * Binary Search Tree - Main Topic Page
@@ -266,13 +267,18 @@ const BinarySearchTree = () => {
                 <span>Related Topics</span>
               </h4>
               <div className="space-y-2">
-                {['AVL Trees', 'Red-Black Trees', 'B-Trees', 'Heaps'].map((topic) => (
+                {[
+                  { name: 'Sorting Algorithms', path: '/dsa/sorting-algorithms' },
+                  { name: 'AVL Trees', path: '#' },
+                  { name: 'Red-Black Trees', path: '#' },
+                  { name: 'Heaps', path: '#' }
+                ].map((topic) => (
                   <Link
-                    key={topic}
-                    to="#"
+                    key={topic.name}
+                    to={topic.path}
                     className="flex items-center justify-between p-2 rounded-lg text-sm text-gray-400 hover:bg-white/5 hover:text-white transition-colors"
                   >
-                    <span>{topic}</span>
+                    <span>{topic.name}</span>
                     <ChevronRight className="w-4 h-4" />
                   </Link>
                 ))}
@@ -280,6 +286,27 @@ const BinarySearchTree = () => {
             </div>
           </div>
         </div>
+
+        {/* Rating Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          className="mt-12"
+        >
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+              <MessageSquare className="w-6 h-6 text-purple-400" />
+              Rate This Module
+            </h2>
+            <RatingSystem 
+              topicId="binary-search-tree"
+              topicName="Binary Search Trees"
+              initialRating={4.9}
+              totalReviews={234}
+            />
+          </div>
+        </motion.div>
       </div>
     </div>
   );
